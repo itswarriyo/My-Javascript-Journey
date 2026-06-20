@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Screen Object – All Properties</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f8;
+            padding:20px;
+        }
+        h1{
+            text-align:center;
+            color:#333;
+        }
+        table{
+            width:60%;
+            margin:auto;
+            border-collapse:collapse;
+            background:#fff;
+        }
+        th, td{
+            padding:12px;
+            border:1px solid #ccc;
+            text-align:left;
+        }
+        th{
+            background:#222;
+            color:#fff;
+        }
+        tr:nth-child(even){
+            background:#857979;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>JavaScript Screen Object</h1>
+
+<table>
+    <tr>
+        <th>Property</th>
+        <th>Value</th>
+    </tr>
+
+    <tr>
+        <td>screen.width</td>
+        <td id="w"></td>
+    </tr>
+
+    <tr>
+        <td>screen.height</td>
+        <td id="h"></td>
+    </tr>
+
+    <tr>
+        <td>screen.availWidth</td>
+        <td id="aw"></td>
+    </tr>
+
+    <tr>
+        <td>screen.availHeight</td>
+        <td id="ah"></td>
+    </tr>
+
+    <tr>
+        <td>screen.colorDepth</td>
+        <td id="cd"></td>
+    </tr>
+
+    <tr>
+        <td>screen.pixelDepth</td>
+        <td id="pd"></td>
+    </tr>
+
+    <tr>
+        <td>screen.orientation.type</td>
+        <td id="ot"></td>
+    </tr>
+
+    <tr>
+        <td>screen.orientation.angle</td>
+        <td id="oa"></td>
+    </tr>
+</table>
+
+<script>
+    document.getElementById("w").innerHTML = screen.width;
+    document.getElementById("h").innerHTML = screen.height;
+    document.getElementById("aw").innerHTML = screen.availWidth;
+    document.getElementById("ah").innerHTML = screen.availHeight;
+    document.getElementById("cd").innerHTML = screen.colorDepth;
+    document.getElementById("pd").innerHTML = screen.pixelDepth;
+
+    if(screen.orientation){
+        document.getElementById("ot").innerHTML = screen.orientation.type;
+        document.getElementById("oa").innerHTML = screen.orientation.angle;
+    }else{
+        document.getElementById("ot").innerHTML = "Not Supported";
+        document.getElementById("oa").innerHTML = "Not Supported";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultimate 10-Game Hub</title>
+<style>
+body { font-family: Arial; background: #111; color: white; text-align: center; margin:0; padding:0; }
+h1 { margin-top:10px; }
+button { margin:5px; padding:10px 15px; font-size:16px; cursor:pointer; }
+canvas { border: 2px solid lime; background: #000; display:none; margin-top:10px; }
+.controls button { margin:5px; padding:8px 12px; }
+#home { margin-top:20px; }
+.moving-buttons{margin-top:10px;}
+.moving-buttons button{width:50px;height:50px;font-size:20px;}
+@media (max-width: 600px){
+  canvas { width: 300px; height: 300px; }
+  button { padding: 8px 10px; font-size: 14px; }
+}
+</style>
+</head>
+<body>
+
+<h1>🎮 Ultimate 10-Game Hub</h1>
+
+<div id="home">
+  <button onclick="startGame(1)">Snake</button>
+  <button onclick="startGame(2)">Car</button>
+  <button onclick="startGame(3)">Clicker</button>
+  <button onclick="startGame(4)">Catch Ball</button>
+  <button onclick="startGame(5)">Dodge Blocks</button>
+  <button onclick="startGame(6)">Falling Fruit</button>
+  <button onclick="startGame(7)">Ball Bounce</button>
+  <button onclick="startGame(8)">Maze Run</button>
+  <button onclick="startGame(9)">Space Shooter</button>
+  <button onclick="startGame(10)">Breakout</button>
+</div>
+
+<!-- Canvases -->
+<canvas id="game1" width="400" height="400"></canvas>
+<canvas id="game2" width="400" height="600"></canvas>
+<canvas id="game3" width="400" height="400"></canvas>
+<canvas id="game4" width="400" height="400"></canvas>
+<canvas id="game5" width="400" height="400"></canvas>
+<canvas id="game6" width="400" height="400"></canvas>
+<canvas id="game7" width="400" height="400"></canvas>
+<canvas id="game8" width="400" height="400"></canvas>
+<canvas id="game9" width="400" height="400"></canvas>
+<canvas id="game10" width="400" height="400"></canvas>
+
+<!-- Controls -->
+<div class="controls">
+  <button onclick="goHome()">⬅ Back</button>
+  <button onclick="setSpeed('slow')">🐢 Slow</button>
+  <button onclick="setSpeed('medium')">🙂 Medium</button>
+  <button onclick="setSpeed('fast')">⚡ Fast</button>
+</div>
+
+<!-- Moving buttons -->
+<div class="moving-buttons">
+  <button onclick="move('up')">⬆</button><br>
+  <button onclick="move('left')">⬅</button>
+  <button onclick="move('down')">⬇</button>
+  <button onclick="move('right')">➡</button>
+</div>
+
+<div>
+  <button onclick="playCurrentGame()">▶ Play</button>
+</div>
+
+<script>
+let currentGame=0;
+let speed=3; // default slow
+let animationFrame;
+let gameStarted=false;
+let moveDir='';
+
+function setSpeed(s){
+  if(s==='slow') speed=3;
+  if(s==='medium') speed=5;
+  if(s==='fast') speed=8;
+}
+
+function move(dir){ moveDir=dir; }
+
+function goHome(){
+  cancelAnimationFrame(animationFrame);
+  currentGame=0;
+  gameStarted=false;
+  moveDir='';
+  document.getElementById('home').style.display='block';
+  for(let i=1;i<=10;i++){ document.getElementById('game'+i).style.display='none'; }
+}
+
+function startGame(n){
+  goHome();
+  currentGame=n;
+  document.getElementById('home').style.display='none';
+  document.getElementById('game'+n).style.display='block';
+  gameStarted=false;
+  alert('Click ▶ Play to start Game '+n);
+}
+
+function playCurrentGame(){
+  if(gameStarted) return;
+  gameStarted=true;
+  if(currentGame===1) snakeGame();
+  if(currentGame===2) carGame();
+  if(currentGame===3) clickerGame();
+  if(currentGame===4) catchGame();
+  if(currentGame===5) dodgeGame();
+  if(currentGame===6) fallingFruitGame();
+  if(currentGame===7) ballBounceGame();
+  if(currentGame===8) mazeRunGame();
+  if(currentGame===9) spaceShooterGame();
+  if(currentGame===10) breakoutGame();
+}
+
+/* -------------------- GAME 1: SNAKE -------------------- */
+function snakeGame(){
+  const canvas=document.getElementById('game1');
+  const ctx=canvas.getContext('2d');
+  const box=20;
+  let snake=[{x:200,y:200}];
+  let food={x:Math.floor(Math.random()*20)*box,y:Math.floor(Math.random()*20)*box};
+  let dir='RIGHT';
+  document.onkeydown=e=>{
+    if(e.key==='ArrowLeft') dir='LEFT';
+    if(e.key==='ArrowRight') dir='RIGHT';
+    if(e.key==='ArrowUp') dir='UP';
+    if(e.key==='ArrowDown') dir='DOWN';
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='lime'; snake.forEach(s=>ctx.fillRect(s.x,s.y,box,box));
+    ctx.fillStyle='red'; ctx.fillRect(food.x,food.y,box,box);
+    if(moveDir==='left') dir='LEFT';
+    if(moveDir==='right') dir='RIGHT';
+    if(moveDir==='up') dir='UP';
+    if(moveDir==='down') dir='DOWN';
+    moveDir='';
+    let head={...snake[0]};
+    if(dir==='LEFT') head.x-=box*(speed/3);
+    if(dir==='RIGHT') head.x+=box*(speed/3);
+    if(dir==='UP') head.y-=box*(speed/3);
+    if(dir==='DOWN') head.y+=box*(speed/3);
+    if(head.x<0||head.x>=canvas.width||head.y<0||head.y>=canvas.height){
+      alert('Snake Game Over'); goHome(); return;
+    }
+    if(head.x===food.x && head.y===food.y){
+      food={x:Math.floor(Math.random()*20)*box,y:Math.floor(Math.random()*20)*box};
+    } else snake.pop();
+    snake.unshift(head);
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 2: CAR -------------------- */
+function carGame(){
+  const canvas=document.getElementById('game2');
+  const ctx=canvas.getContext('2d');
+  let car={x:180,y:500,w:40,h:80};
+  let enemy={x:Math.random()*360,y:-100,w:40,h:80};
+  document.onkeydown=e=>{
+    if(e.key==='ArrowLeft') car.x-=20;
+    if(e.key==='ArrowRight') car.x+=20;
+    if(car.x<0) car.x=0; if(car.x>360) car.x=360;
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='lime'; ctx.fillRect(car.x,car.y,car.w,car.h);
+    if(moveDir==='left') car.x-=20;
+    if(moveDir==='right') car.x+=20;
+    moveDir='';
+    enemy.y+=speed;
+    ctx.fillStyle='red'; ctx.fillRect(enemy.x,enemy.y,enemy.w,enemy.h);
+    if(enemy.y>canvas.height){ enemy.y=-100; enemy.x=Math.random()*360; }
+    if(car.x<enemy.x+enemy.w && car.x+car.w>enemy.x && car.y<enemy.y+enemy.h && car.y+car.h>enemy.y){
+      alert('Car Game Over'); goHome(); return;
+    }
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 3: CLICKER -------------------- */
+function clickerGame(){
+  const canvas=document.getElementById('game3');
+  const ctx=canvas.getContext('2d');
+  let score=0;
+  let target={x:Math.random()*350,y:Math.random()*350,w:50,h:50};
+  canvas.onclick=function(e){
+    let rect=canvas.getBoundingClientRect();
+    let mx=e.clientX-rect.left;
+    let my=e.clientY-rect.top;
+    if(mx>target.x && mx<target.x+target.w && my>target.y && my<target.y+target.h){
+      score++; target={x:Math.random()*350,y:Math.random()*350,w:50,h:50};
+    }
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='red'; ctx.fillRect(target.x,target.y,target.w,target.h);
+    ctx.fillStyle='white'; ctx.font='20px Arial'; ctx.fillText('Score: '+score,10,30);
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 4: CATCH BALL -------------------- */
+function catchGame(){
+  const canvas=document.getElementById('game4');
+  const ctx=canvas.getContext('2d');
+  let basket={x:150,y:350,w:100,h:20};
+  let ball={x:Math.random()*380,y:0,r:15};
+  let score=0;
+  document.onkeydown=e=>{
+    if(e.key==='ArrowLeft') basket.x-=20;
+    if(e.key==='ArrowRight') basket.x+=20;
+    if(basket.x<0) basket.x=0; if(basket.x>300) basket.x=300;
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='lime'; ctx.fillRect(basket.x,basket.y,basket.w,basket.h);
+    if(moveDir==='left') basket.x-=20;
+    if(moveDir==='right') basket.x+=20;
+    moveDir='';
+    ball.y+=speed;
+    ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2); ctx.fillStyle='red'; ctx.fill();
+    if(ball.y+ball.r>=basket.y && ball.x>basket.x && ball.x<basket.x+basket.w){ score++; ball.y=0; ball.x=Math.random()*380; }
+    if(ball.y>canvas.height){ alert('Catch Game Over, Score: '+score); goHome(); return;}
+    ctx.fillStyle='white'; ctx.font='20px Arial'; ctx.fillText('Score: '+score,10,30);
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 5: DODGE BLOCKS -------------------- */
+function dodgeGame(){
+  const canvas=document.getElementById('game5');
+  const ctx=canvas.getContext('2d');
+  let player={x:180,y:350,w:40,h:40};
+  let blocks=[{x:Math.random()*360,y:-60,w:40,h:40}];
+  document.onkeydown=e=>{
+    if(e.key==='ArrowLeft') player.x-=20;
+    if(e.key==='ArrowRight') player.x+=20;
+    if(player.x<0) player.x=0; if(player.x>360) player.x=360;
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='lime'; ctx.fillRect(player.x,player.y,player.w,player.h);
+    if(moveDir==='left') player.x-=20;
+    if(moveDir==='right') player.x+=20;
+    moveDir='';
+    ctx.fillStyle='red';
+    blocks.forEach(b=>{
+      b.y+=speed;
+      ctx.fillRect(b.x,b.y,b.w,b.h);
+      if(player.x<b.x+b.w && player.x+player.w>b.x && player.y<b.y+b.h && player.y+player.h>b.y){
+        alert('Dodge Game Over'); goHome(); return;
+      }
+      if(b.y>canvas.height){ b.y=-60; b.x=Math.random()*360; }
+    });
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 6: FALLING FRUIT -------------------- */
+function fallingFruitGame(){
+  const canvas=document.getElementById('game6');
+  const ctx=canvas.getContext('2d');
+  let basket={x:150,y:350,w:100,h:20};
+  let fruits=[];
+  for(let i=0;i<5;i++) fruits.push({x:Math.random()*380,y:Math.random()*-400,r:15});
+  let score=0;
+  document.onkeydown=e=>{
+    if(e.key==='ArrowLeft') basket.x-=20;
+    if(e.key==='ArrowRight') basket.x+=20;
+    if(basket.x<0) basket.x=0; if(basket.x>300) basket.x=300;
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='lime'; ctx.fillRect(basket.x,basket.y,basket.w,basket.h);
+    if(moveDir==='left') basket.x-=20;
+    if(moveDir==='right') basket.x+=20;
+    moveDir='';
+    ctx.fillStyle='red';
+    fruits.forEach(f=>{
+      f.y+=speed;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+      if(f.y+f.r>=basket.y && f.x>basket.x && f.x<basket.x+basket.w){ score++; f.y=-Math.random()*400; f.x=Math.random()*380; }
+      if(f.y>canvas.height){ f.y=-Math.random()*400; f.x=Math.random()*380; }
+    });
+    ctx.fillStyle='white'; ctx.font='20px Arial'; ctx.fillText('Score: '+score,10,30);
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 7: BALL BOUNCE -------------------- */
+function ballBounceGame(){
+  const canvas=document.getElementById('game7');
+  const ctx=canvas.getContext('2d');
+  let ball={x:200,y:200,r:15,vx:3,vy:3};
+  let paddle={x:150,y:350,w:100,h:20};
+  document.onkeydown=e=>{
+    if(e.key==='ArrowLeft') paddle.x-=20;
+    if(e.key==='ArrowRight') paddle.x+=20;
+    if(paddle.x<0) paddle.x=0; if(paddle.x>300) paddle.x=300;
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(moveDir==='left') paddle.x-=20;
+    if(moveDir==='right') paddle.x+=20;
+    moveDir='';
+    ctx.fillStyle='lime'; ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
+    ball.x+=ball.vx*speed/3;
+    ball.y+=ball.vy*speed/3;
+    if(ball.x<0||ball.x>canvas.width) ball.vx*=-1;
+    if(ball.y<0) ball.vy*=-1;
+    if(ball.y+ball.r>=paddle.y && ball.x>paddle.x && ball.x<paddle.x+paddle.w) ball.vy*=-1;
+    if(ball.y>canvas.height){ alert('Ball Bounce Game Over'); goHome(); return;}
+    ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2); ctx.fillStyle='red'; ctx.fill();
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 8: MAZE RUN -------------------- */
+function mazeRunGame(){
+  const canvas=document.getElementById('game8');
+  const ctx=canvas.getContext('2d');
+  let player={x:20,y:20,w:20,h:20};
+  let goal={x:360,y:360,w:20,h:20};
+  let walls=[{x:50,y:0,w:20,h:300},{x:150,y:100,w:20,h:300},{x:250,y:0,w:20,h:300},{x:350,y:100,w:20,h:300}];
+  document.onkeydown=e=>{
+    if(e.key==='ArrowLeft') player.x-=20;
+    if(e.key==='ArrowRight') player.x+=20;
+    if(e.key==='ArrowUp') player.y-=20;
+    if(e.key==='ArrowDown') player.y+=20;
+  };
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='lime'; ctx.fillRect(player.x,player.y,player.w,player.h);
+    ctx.fillStyle='red'; walls.forEach(w=>ctx.fillRect(w.x,w.y,w.w,w.h));
+    ctx.fillStyle='yellow'; ctx.fillRect(goal.x,goal.y,goal.w,goal.h);
+    if(moveDir==='left') player.x-=20;
+    if(moveDir==='right') player.x+=20;
+    if(moveDir==='up') player.y-=20;
+    if(moveDir==='down') player.y+=20;
+    moveDir='';
+    for(let w of walls){ if(player.x<w.x+w.w && player.x+player.w>w.x && player.y<w.y+w.h && player.y+player.h>w.y){ player.x=20; player.y=20; } }
+    if(player.x<goal.x+goal.w && player.x+player.w>goal.x && player.y<goal.y+goal.h && player.y+player.h>goal.y){ alert('Maze Complete!'); goHome(); return;}
+    animationFrame=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* -------------------- GAME 9: SPACE SHOOTER -------------------- */
+function spaceShooterGame(){
+  const canvas = document.getElementById('game9');
+  const ctx = canvas.getContext('2d');
+
+  let ship = { x:180, y:350, w:40, h:40 };
+  let bullets = [];
+  let enemies = [];
+  for(let i=0;i<5;i++) enemies.push({ x:Math.random()*360, y:Math.random()*-300, w:40, h:40 });
+
+  document.onkeydown = e => {
+    if(e.key==='ArrowLeft') ship.x-=20;
+    if(e.key==='ArrowRight') ship.x+=20;
+    if(ship.x<0) ship.x=0;
+    if(ship.x>360) ship.x=360;
+    if(e.key===' ') bullets.push({ x: ship.x+18, y: ship.y, w:5, h:10 });
+  };
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    
+    // Moving buttons
+    if(moveDir==='left') ship.x-=20;
+    if(moveDir==='right') ship.x+=20;
+    if(moveDir==='up') bullets.push({ x: ship.x+18, y: ship.y, w:5, h:10 });
+    moveDir='';
+
+    // Draw ship
+    ctx.fillStyle='lime';
+    ctx.fillRect(ship.x, ship.y, ship.w, ship.h);
+
+    // Draw bullets
+    ctx.fillStyle='yellow';
+    bullets.forEach((b,i)=>{
+      b.y -= speed;
+      ctx.fillRect(b.x,b.y,b.w,b.h);
+      if(b.y<0) bullets.splice(i,1);
+    });
+
+    // Draw enemies
+    ctx.fillStyle='red';
+    enemies.forEach((en,i)=>{
+      en.y += speed/2;
+      ctx.fillRect(en.x,en.y,en.w,en.h);
+
+      // Collision with bullets
+      bullets.forEach((b,j)=>{
+        if(b.x<b.x+en.w && b.x+b.w>en.x && b.y<b.y+en.h && b.y+b.h>en.y){
+          enemies[i].y=-Math.random()*300;
+          enemies[i].x=Math.random()*360;
+          bullets.splice(j,1);
+        }
+      });
+
+      // Collision with ship
+      if(ship.x<en.x+en.w && ship.x+ship.w>en.x && ship.y<en.y+en.h && ship.y+ship.h>en.y){
+        alert('Space Shooter Game Over'); goHome(); return;
+      }
+
+      // Reset enemy if offscreen
+      if(en.y>canvas.height){
+        enemies[i].y=-Math.random()*300;
+        enemies[i].x=Math.random()*360;
+      }
+    });
+
+    animationFrame = requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+
+/* -------------------- GAME 10: BREAKOUT -------------------- */
+function breakoutGame(){
+  const canvas = document.getElementById('game10');
+  const ctx = canvas.getContext('2d');
+
+  let ball = { x:200, y:300, r:10, vx:3, vy:-3 };
+  let paddle = { x:150, y:350, w:100, h:20 };
+  let bricks = [];
+  let rows=5, cols=7;
+  let score=0;
+
+  for(let r=0;r<rows;r++){
+    for(let c=0;c<cols;c++){
+      bricks.push({ x: c*55+30, y: r*25+30, w:50, h:20, broken:false });
+    }
+  }
+
+  document.onkeydown = e => {
+    if(e.key==='ArrowLeft') paddle.x -=20;
+    if(e.key==='ArrowRight') paddle.x +=20;
+    if(paddle.x<0) paddle.x=0;
+    if(paddle.x>canvas.width-paddle.w) paddle.x=canvas.width-paddle.w;
+  };
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // Moving buttons
+    if(moveDir==='left') paddle.x-=20;
+    if(moveDir==='right') paddle.x+=20;
+    moveDir='';
+
+    // Draw paddle
+    ctx.fillStyle='lime';
+    ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
+
+    // Draw ball
+    ctx.beginPath();
+    ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);
+    ctx.fillStyle='red';
+    ctx.fill();
+
+    // Ball movement
+    ball.x += ball.vx*speed/3;
+    ball.y += ball.vy*speed/3;
+
+    // Wall collision
+    if(ball.x<0 || ball.x>canvas.width) ball.vx*=-1;
+    if(ball.y<0) ball.vy*=-1;
+    if(ball.y>canvas.height){ alert('Breakout Game Over'); goHome(); return; }
+
+    // Paddle collision
+    if(ball.y+ball.r>=paddle.y && ball.x>=paddle.x && ball.x<=paddle.x+paddle.w) ball.vy*=-1;
+
+    // Bricks collision
+    bricks.forEach(b=>{
+      if(!b.broken && ball.x>b.x && ball.x<b.x+b.w && ball.y-b.r<b.y+b.h && ball.y+ball.r>b.y){
+        ball.vy*=-1;
+        b.broken=true;
+        score++;
+      }
+    });
+
+    // Draw bricks
+    bricks.forEach(b=>{
+      if(!b.broken){
+        ctx.fillStyle='orange';
+        ctx.fillRect(b.x,b.y,b.w,b.h);
+      }
+    });
+
+    // Draw score
+    ctx.fillStyle='white';
+    ctx.font='16px Arial';
+    ctx.fillText('Score: '+score,10,20);
+
+    if(score===rows*cols){ alert('Breakout Complete!'); goHome(); return; }
+
+    animationFrame = requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+</script>
+</body>
+</html>
+

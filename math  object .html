@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Math Object – Complete Example</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f0f2f5;
+            padding:20px;
+        }
+        h1{
+            text-align:center;
+        }
+        table{
+            width:70%;
+            margin:auto;
+            border-collapse:collapse;
+            background:#fff;
+        }
+        th, td{
+            border:1px solid #ccc;
+            padding:10px;
+        }
+        th{
+            background:#333;
+            color:#fff;
+        }
+        tr:nth-child(even){
+            background:#f9f9f9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>JavaScript Math Object (Game Style)</h1>
+
+<table>
+    <tr>
+        <th>Math Property / Method</th>
+        <th>Result</th>
+    </tr>
+
+    <tr>
+        <td>Math.PI</td>
+        <td id="pi"></td>
+    </tr>
+
+    <tr>
+        <td>Math.random()</td>
+        <td id="rand"></td>
+    </tr>
+
+    <tr>
+        <td>Math.floor(4.9)</td>
+        <td id="floor"></td>
+    </tr>
+
+    <tr>
+        <td>Math.ceil(4.1)</td>
+        <td id="ceil"></td>
+    </tr>
+
+    <tr>
+        <td>Math.round(4.5)</td>
+        <td id="round"></td>
+    </tr>
+
+    <tr>
+        <td>Math.max(10, 25, 7)</td>
+        <td id="max"></td>
+    </tr>
+
+    <tr>
+        <td>Math.min(10, 25, 7)</td>
+        <td id="min"></td>
+    </tr>
+
+    <tr>
+        <td>Math.sqrt(64)</td>
+        <td id="sqrt"></td>
+    </tr>
+
+    <tr>
+        <td>Math.pow(2, 5)</td>
+        <td id="pow"></td>
+    </tr>
+</table>
+
+<script>
+    document.getElementById("pi").innerHTML = Math.PI;
+    // document.getElementById("rand").innerHTML = Math.random();
+    document.getElementById("rand").innerHTML = Math.floor(Math.random() * 1000);
+    document.getElementById("rand").innerHTML = Math.random();
+    document.getElementById("floor").innerHTML = Math.floor(4.9);
+    document.getElementById("ceil").innerHTML = Math.ceil(4.1);
+    document.getElementById("round").innerHTML = Math.round(4.5);
+    document.getElementById("max").innerHTML = Math.max(10, 25, 7);
+    document.getElementById("min").innerHTML = Math.min(10, 25, 7);
+    document.getElementById("sqrt").innerHTML = Math.sqrt(64);
+    document.getElementById("pow").innerHTML = Math.pow(2, 5);
+</script>
+
+</body>
+</html>

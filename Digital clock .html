@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clock AM PM</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: black;
+            color: rgb(47, 204, 8);
+            font-size: 50px;
+            font-family: Arial;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="clock">00:00:00 AM</div>
+
+    <script>
+        function showTime() {
+            let now = new Date();
+
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            let ampm = "AM";
+
+            if (h >= 12) {
+                ampm = "PM";
+            }
+
+            if (h > 12) {
+                h = h - 12;
+            }
+
+            if (h == 0) {
+                h = 12;
+            }
+
+            // 2 digit format
+            h = h < 10 ? "0" + h : h;
+            m = m < 10 ? "0" + m : m;
+            s = s < 10 ? "0" + s : s;
+
+            document.getElementById("clock").innerHTML =
+                h + ":" + m + ":" + s + " " + ampm;
+        }
+
+        setInterval(showTime, 1000);
+        showTime();
+    </script>
+
+</body>
+</html>

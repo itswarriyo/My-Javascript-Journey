@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PK Phone Validation</title>
+
+    <style>
+        #res{
+            margin-top:10px;
+            font-weight:bold;
+        }
+        .error{
+            color:red;
+        }
+        .success{
+            color:green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Enter Pakistan Phone Number</h3>
+
+    <input type="text" onkeyup="val(this)" placeholder="03XXXXXXXXX">
+    <div id="res"></div>
+
+<script>
+function val(elm)
+{
+    var number = elm.value;
+    var result = document.getElementById("res");
+
+    // Pakistan phone number regex
+    var pkRegex = /^(03\d{9}|\+923\d{9})$/;
+
+    if(number === "")
+    {
+        result.innerHTML = "";
+    }
+    else if(pkRegex.test(number))
+    {
+        result.innerHTML = "Valid Pakistan Number ✅";
+        result.className = "success";
+    }
+    else
+    {
+        result.innerHTML = "Invalid number ❌ <br> Format: 03XXXXXXXXX or +923XXXXXXXXX";
+        result.className = "error";
+    }
+}
+</script>
+
+</body>
+</html>

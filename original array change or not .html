@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Array Methods Demo</title>
+
+  <style>
+    body
+    {
+        font-weight: bold;
+        font-size: x-large;
+    }
+  </style>
+</head>
+<body>
+
+<script>
+/* =========================
+   ORIGINAL ARRAY
+========================= */
+let fruits = ["Apple", "Banana", "Mango"];
+let fruitss = ["Apple", "Banana", "Mango"];
+let fruitsss = ["Apple", "Banana", "Mango"];
+let fruitssss = ["Apple", "Banana", "Mango"];
+
+document.write("<b>Original Array:</b> " + fruits + "<br><br>");
+
+/* =========================
+   🔴 METHODS THAT CHANGE ARRAY
+========================= */
+fruits.push("Orange");        // change
+fruits.pop();                 // change
+fruits.unshift("Grapes");     // change
+fruits.shift();               // change
+let fri =  fruits.splice(1, 0, "Peach","apple"); // change  // pahley konsa index , phir 0 ka matalab remove nhi karana agey jo add karna ha wo likho or ye original array ko change karta ha  
+let frie =  fruitss.splice(1, 1, "Peach","apple"); // change  // pahley konsa index , phir 0 ka matalab remove nhi karana agey jo add karna ha wo likho or ye original array ko change karta ha  
+fruits.sort();                // change
+fruits.reverse();             // change
+let friw =  fruitsss.slice(0,3) // first konsa index or kha par khatam karna ha  or in key between key all element ley kar aya gha 
+let friew =  fruitssss.slice(-3, 3,); // change  // pahley konsa index , phir 0 ka matalab remove nhi karana agey jo add karna ha wo likho or ye original array ko change karta ha  
+
+document.write("<b>Ans off splice1: = </b> " + fruits + "<br><br>");
+document.write("<b>Ans off splice2: = </b> " + fruitss + "<br><br>");
+document.write("<b>Ans off slice3: = </b> " + fruitsss + "<br><br>");
+document.write("<b>Ans off slice4: = </b> " + fruitssss + "<br><br>");
+
+document.write("<b>After CHANGE methods:</b> " + fruits + "<br><br>");
+
+/* =========================
+   🟢 METHODS THAT DO NOT CHANGE
+========================= */
+let sliceArr  = fruits.slice(0, 2);
+let mapArr    = fruits.map(item => item);
+let filterArr = fruits.filter(item => item !== "Peach");
+let concatArr = fruits.concat(["Kiwi"]);
+
+document.write("<b>slice():</b> " + sliceArr + "<br>");
+document.write("<b>map():</b> " + mapArr + "<br>");
+document.write("<b>filter():</b> " + filterArr + "<br>");
+document.write("<b>concat():</b> " + concatArr + "<br><br>");
+
+/* =========================
+   FINAL CHECK
+========================= */
+document.write("<b>Final Original Array (still same):</b> " + fruits);
+
+// code with ashan
+document.write("<h1> Code with Ashan ;</h1>")
+
+const student = ["Abdullah" , "Ali" , "Orange" ,"pink"]
+ const studen = student.pop();
+ document.write("After sort = " + student.sort()  + "<br><br>" )  //original array ko change karta  or Arrange according to abc
+
+ document.write("After sort = " + student.reverse()  + "<br><br>" )  //original array ko change karta  or Arrange according to cba or is mey hum phaley sort karey ghe
+
+ document.write("After pop = " + studen  + "<br><br>" )  // change the original array
+
+ document.write("After change = " + student.join('  - ') + "<br><br>");  // ye original array ko change nhi  karta or hum ko bi bech mey dey kar ( + - | ) spread kar skatey ha
+
+ document.write( "Orginal Array  = " + student  + "<br><br>")
+
+const number = [3 ,32,1,3,13,333,100 ,10, 9]
+ document.write("After sort = " + number.sort()  + "<br><br>" )  //ye arrange is way sey karta ha key  1 ki all line sab sey pahley is liyea hum no key liyea ko or way use karey ghe
+ document.write("After sort = " +number.sort(function (nextVlue ,periviosValue) {
+
+   // if
+//result =  posivtive      p < n
+//result =  negative      p < n
+//result =             0 (p < n)
+                    
+
+   return nextVlue - periviosValue; // 32 - 3 = 29
+} )  + "<br><br>" )  
+
+ document.write("Your ans is = " + number.at(0) + "<br><br>" ) 
+ document.write("Your ans is = " + Math.max.apply(null,number) + "<br><br>" ) //ye automatic max value ley kar ata ha  
+
+ document.write("Your ans is = " + Math.min.apply(null,number) + "<br><br>" ) //ye automatic min value ley kar ata ha  
+
+
+const noni = [
+   {
+     name: "abdullah",
+     age: 90
+   },
+   {
+     name: "ali",
+     age: 89
+   },
+   {
+     name: "saad",
+     age: 28
+   }
+];
+
+// sort by age (ascending)
+noni.sort(function (a, b) {
+   return a.age - b.age;
+});
+
+document.write("<b>After sort:</b><br><br>");
+
+for (let i = 0; i < noni.length; i++) {
+   document.write(
+      noni[i].name + " - " + noni[i].age + "<br>"
+   );
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    h1
+    {
+background-color: black;
+color: aliceblue;
+padding: 10px;
+border-radius: 20px;
+text-align: center;
+margin-top: -8px;
+}
+body 
+{
+ font-weight: bold;
+ font-size: x-large;
+}
+</style>
+</head>
+<body>
+    <h1>For loop</h1>
+    <script>
+        const fruits =["Apple","mango","vanab","orange"]
+document.write(`Fruits is : = ${fruits} <br><br>`);
+
+// for ( Variable (Iniatail value) , condition , increement )
+
+// {}
+
+
+// for ( let i; i < 4; i++ )  // i ki jhagha kuch bi ho skata ha 
+
+// for (let index = 0; index < fruits.length; index++)
+
+// forward
+
+for (let index = 0; index <= 3; index++)
+
+{
+
+    document.write(index + "<br><br>")
+
+    document.write(`Fruits is : = ${fruits[index]} <br><br>`);
+
+}
+
+document.write("<h1> Revrese </h1>")
+
+//Revesrs
+
+
+// for (let index = 3; index >= 0; index--)
+
+for (let index = 3; index > -1; index--)
+
+{
+
+    document.write(index + "<br><br>");
+
+    document.write(`Fruits is : = ${fruits[index]} <br><br>`);
+
+}
+
+
+// agar koi between mey element add karde
+
+fruits.push("nono");
+
+// for (let index = 0; index <= fruits.length; index++) // is case mey humey undefined bi miley gha kiyo key lenght ziada ha 
+
+for (let index = 0; index <= fruits.length -1; index++) 
+
+{
+
+    document.write(index + "<br><br>")
+
+    document.write(`Fruits is : = ${fruits[index]} <br><br>`);
+
+}
+
+
+// new concepts
+
+document.write("<h1>  New concepts </h1>")
+
+
+
+const number = ["1","2","30","4"]
+
+
+const double =[];
+
+
+for (let i = 0; i <= number.length -1; i++) 
+
+{
+
+    const doubleval = number[i] * 2;
+
+    double.push(doubleval);
+
+}
+
+document.write("Your ans before = " + number + "<br><br>" );
+
+document.write("Your ans Aftere = " + double + "<br><br>" );
+
+
+document.write("<h1> While loop </h1>")
+
+
+document.write(" Example 1" + "<br><br>")
+
+let i = 0;
+
+while (i < 5) {
+
+    document.write(i + "<br>");
+
+    i++;   // ❗ update zaroori hai
+}
+
+document.write(" Example 2" + "<br><br>")
+
+const fruitso = ["Apple", "Banana", "Mango"];
+
+let index = 0;
+
+while (index < fruitso.length) {
+
+    document.write("Fruit = " + fruitso[index] + "<br><br>");
+
+    index++;
+}
+
+document.write(" Example 3" + "<br><br>")
+
+
+const fruita = ["Apple", "Banana", "Mango"];
+
+let indea = fruita.length - 1;
+
+while (indea >= 0) {
+
+    document.write("Fruit = " + fruita[indea] + "<br><br>");
+
+    indea--;
+}
+
+
+document.write("<h1> Do While loop </h1>")
+
+
+document.write(" Example 1" + "<br><br>")
+
+let inn = 0;
+
+do {
+    document.write(inn + "<br>");
+
+    inn++;
+
+} while (inn <= 5);
+
+document.write(" Example 2" + "<br><br>")
+
+
+const fruitg = ["Apple", "Banana", "Mango"];
+let indeg = 0;
+
+do {
+    document.write("Fruit = " + fruitg[indeg] + "<br><br>");
+    indeg++;         // ✅ yahan sahi variable
+} while (indeg < fruitg.length);
+
+document.write(" Example 3" + "<br><br>")
+
+
+const yummyFruits = ["Apple", "Banana", "Mango"];
+let revCounter = yummyFruits.length - 1;
+
+do {
+    document.write("Yummy Fruit = " + yummyFruits[revCounter] + "<br><br>");
+    revCounter--;
+} while (revCounter >= 0);
+
+document.write("<h1> Example For in loop </h1><br><br>");
+
+const student = {
+    mxno : 100,
+    math: ["Abdullah", "Ali"],
+    physics: ["Ahmad"],
+    greet() 
+    {
+        console.log("Hellow word")
+    }
+};
+
+for (const key in student) {
+    document.write("Subject = " + key + "<br><br>");
+    document.write("Students = " + student[key] + "<br><br>");
+}
+
+document.write("<h1> Example For off loop </h1><br><br>");
+
+
+// const studenst = ["ali","atudent","aoho"];
+const studenstss = new Set(["ali", "student", "aoho"]);
+
+for (const value of studenstss) {
+    document.write("Value = " + value + "<br><br>");
+}
+
+
+
+document.write(" <h1> Example do while loop </h1>" + "<br><br>")
+
+// is ko tab hi uncomment karey jab is code par aye kiyo key is mey prompt ha 
+// let replyGame = true;  // shuru me true, loop chale
+// do {
+//     console.log("Play game");
+//     console.log("Play again");
+
+//     const answer = prompt("Do you want to play the game again? (yes/no)");
+
+//     // agar user ne "yes" type kiya to loop continue, warna false
+//     replyGame = (answer && answer.toLowerCase() === "yes");
+
+// } while (replyGame);   
+
+
+
+</script>
+</body>
+</html>

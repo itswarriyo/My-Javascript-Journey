@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<img id="pic" src="old.jpg" width="100">
+<br><br>
+<button onclick="change()">Change</button>
+
+<script>
+function change() {
+  // getAttribute
+  let oldSrc = document.getElementById("pic").getAttribute("src");
+  console.log("Old src:", oldSrc);
+
+  // setAttribute
+  document.getElementById("pic").setAttribute("src", "new.jpg");
+}
+</script>
+
+</body>
+</html>

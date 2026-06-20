@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Print Specific Div</title>
+
+    <style>
+        body{
+            font-family: Arial;
+        }
+        .firstpage, .secondpage{
+            margin: 20px;
+        }
+    </style>
+</head>
+
+<body id="bodyy">
+
+    <!-- FIRST PAGE -->
+    <div id="firstpage" class="firstpage">
+        <h1>1 Printable Data</h1>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis modi,
+        voluptatem veritatis explicabo necessitatibus at ea numquam tenetur
+        optio magni harum dolorum minus perspiciatis illo voluptatibus deserunt.
+    </div>
+
+    <br><br><br>
+
+    <!-- SECOND PAGE -->
+    <div class="secondpage">
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis modi,
+        voluptatem veritatis explicabo necessitatibus at ea numquam tenetur
+        optio magni harum dolorum minus perspiciatis illo voluptatibus deserunt.
+    </div>
+
+    <br><br><br>
+
+    <center>
+        <button onclick="printPage()">PRINT PAGE</button>
+    </center>
+
+    <script>
+        function printPage() {
+
+            // poori body save
+            var fullPage = document.getElementById("bodyy").innerHTML;
+
+            // sirf printable div
+            var printData = document.getElementById("firstpage").innerHTML;
+
+            // body replace
+            document.getElementById("bodyy").innerHTML = printData;
+
+            // print
+            window.print();
+
+            // page wapas restore
+            document.getElementById("bodyy").innerHTML = fullPage;
+        }
+    </script>
+
+</body>
+</html>
+ 

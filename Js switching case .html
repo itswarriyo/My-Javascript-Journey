@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+                 h1 
+ {
+    background-color: black;
+    color: aliceblue;
+    border-radius: 90px 50px;
+    padding: 6px;
+    text-align: center;
+}
+
+button 
+{
+  background-color: black;
+    color: aliceblue;
+    border-radius: 90px 50px;
+    padding: 6px;
+    text-align: center;
+    padding: 16px 130px;
+    width: 100%; 
+    text-align: center;  
+    font-size: xx-large;
+}
+button:hover
+{
+  background-color: rgb(54, 54, 54);
+  text-decoration: underline;
+   margin-top: 5px;
+}
+
+    </style>
+
+</head>
+<body>
+<h1> Js switching case</h1>
+<button onclick="onclicksss()"> Click me </button>
+
+<script>
+const onclicksss = () => 
+{
+    let firstNo = prompt("Enter first number");
+    let secoundNo = prompt("Enter second number");
+    let operator = prompt("Enter operator (+, -, *, /)");
+
+    /* Cancel check */
+    if (firstNo === null || secoundNo === null || operator === null) {
+        alert("Input cancelled");
+        return;
+    }
+
+    firstNo = Number(firstNo);
+    secoundNo = Number(secoundNo);
+
+    /* NaN check */
+    if (isNaN(firstNo)) {
+        alert("Invalid first number");
+        return;
+    }
+    else if (isNaN(secoundNo)) {
+        alert("Invalid second number");
+        return;
+    }
+
+    let result;
+
+    /* Operator condition */
+    switch (operator) {
+        case "+":
+            result = sum(firstNo, secoundNo);
+            break;
+
+        case "-":
+            result = subtract(firstNo, secoundNo);
+            break;
+
+        case "*":
+            result = multipy(firstNo, secoundNo);
+            break;
+
+        case "/":
+            if (secoundNo === 0) {
+                alert("Cannot divide by zero");
+                return;
+            }
+            result = divide(firstNo, secoundNo);
+            break;
+
+        default:
+            alert("Invalid operator");
+            return;
+    }
+
+    alert("Your Ans is = " + result);
+}
+
+const sum = (firstNo, secoundNo) => {
+    return firstNo + secoundNo;
+}
+
+const subtract = (firstNo, secoundNo) => {
+    return firstNo - secoundNo;
+}
+
+const divide = (firstNo, secoundNo) => {
+    return firstNo / secoundNo;
+}
+
+const multipy = (firstNo, secoundNo) => {
+    return firstNo * secoundNo;
+}
+</script>
+
+
+</body>
+</html>

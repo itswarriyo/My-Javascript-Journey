@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>History Example</title>
+</head>
+<body>
+
+<h1></h1>
+
+<button onclick="window.history.back()">Back</button>
+<button onclick="window.history.forward()">Forward</button>
+<button onclick="window.history.go(-2)">Go Back 2</button>
+
+<script>
+    var c = window.history.length;
+    document.getElementsByTagName("h1")[0].innerHTML =
+        "Total kitni websites visit ki hain: " + c;
+</script>
+
+</body>
+</html>

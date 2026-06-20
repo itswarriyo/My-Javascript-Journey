@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<script>
+    var rows = parseInt(prompt("Enter your row", ""));
+    printStar(rows);
+
+    function printStar(rows) {
+
+        // 🔼 Upper part
+        for (let i = 1; i <= rows; i++) {
+            for (let j = 1; j <= i; j++) {
+                document.write("*");
+            }
+            document.write("<br>");
+        }
+
+        // 🔽 Reverse part
+        for (let i = rows - 1; i >= 1; i--) {
+            for (let j = 1; j <= i; j++) {
+                document.write("*");
+            }
+            document.write("<br>");
+        }
+    }
+</script>
+
+</body>
+</html>

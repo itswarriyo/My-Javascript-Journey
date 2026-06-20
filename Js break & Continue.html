@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h1 
+        {
+            background-color: black;
+            color: aliceblue;
+            padding: 13px;
+            border-radius: 20px;
+            text-align: center;
+        }
+        body 
+        {
+            font-weight: bold;
+            font-size: x-large;
+        }
+    </style>
+</head>
+<body>
+     <h1>Js break and continue </h1>
+<script>
+    const fruits = ["Mango","banana","orange","malta","milk"]
+    let aplleFound = false;
+    for (let fruit of fruits) 
+    {
+    document.write( fruit + "<br><br>")
+if (fruit == "orange") 
+{
+aplleFound = true;
+        document.write( "Apple found = " + aplleFound + "<br><br>")
+        break;
+
+}
+        document.write( "Apple found = " + aplleFound + "<br><br>")
+}  
+// Continue
+
+document.write("     <h1>Js break and continue </h1>")
+
+const fruito = ["Mango","banana","orange","malta","milk"];
+
+for (let i = 0; i < fruito.length; i++) {
+  const frutin = fruito[i];
+  document.write(frutin + "<br><br>");
+
+  if (frutin === "orange") {
+    continue;   // orange par neeche ka code skip ho jayega
+  }
+
+  document.write("Index is = " + i + "<br><br>");
+  document.write("Some havey else<br><br>");
+}
+
+
+
+    
+</script>
+</body>
+</html>

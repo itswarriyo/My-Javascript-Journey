@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register Form</title>
+  <style>
+    .rule {
+      color: grey;
+      font-size: 14px;
+    }
+    .valid {
+      color: green;
+    }
+    form 
+    {
+      width: 25%;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: aliceblue;
+    }
+    fieldset 
+    {
+      padding: 30px 50px;
+    }
+    body 
+    {
+      background-color: black;
+    }
+  </style>
+</head>
+<body>
+
+<center>
+  <h2>Register Form</h2>
+</center>
+<form id="regForm" onsubmit="return validateForm()">
+<fieldset>
+      <label>Username:</label><br>
+  <input type="text" id="username"
+         placeholder="Enter username"
+         onkeydown="noSpace(event)">
+  <br><br>
+
+  <label>Password:</label><br>
+  <input type="password" id="password"
+         placeholder="Enter password"
+         onkeydown="noSpace(event)"
+         onkeyup="checkPassword(); checkCaps(event)">
+  <br>
+
+  <!-- 🔽 Password Rules (App Style) -->
+  <label id="ruleLower" class="rule">• At least 1 lowercase letter</label><br>
+  <label id="ruleUpper" class="rule">• At least 1 uppercase letter</label><br>
+  <label id="ruleNumber" class="rule">• At least 1 number</label><br>
+  <label id="ruleSpecial" class="rule">• At least 1 special character</label><br>
+  <label id="ruleLength" class="rule">• Minimum 8 characters</label><br>
+
+  <span id="caps" style="color:orange;"></span>
+  <br><br>
+
+  <label>Confirm Password:</label><br>
+  <input type="password" id="confirm"
+         placeholder="Confirm password"
+         onkeydown="noSpace(event)"
+         onkeyup="checkMatch()">
+  <br>
+
+  <!-- 🔽 Match Rule -->
+  <label id="ruleMatch" class="rule">• Passwords must match</label>
+  <br><br>
+
+  <input type="checkbox" onclick="togglePassword()"> Show Passwords
+  <br><br>
+
+  <button type="submit">Register</button>
+</fieldset>
+</form>
+
+<script>
+function noSpace(e) {
+  if (e.key === " ") {
+    e.preventDefault();
+  }
+}
+
+function togglePassword() {
+  let pwd = document.getElementById("password");
+  let confirmPwd = document.getElementById("confirm");
+
+  pwd.type = pwd.type === "password" ? "text" : "password";
+  confirmPwd.type = confirmPwd.type === "password" ? "text" : "password";
+}
+
+function checkPassword() {
+  let pwd = document.getElementById("password").value;
+
+  toggleRule("ruleLower", /[a-z]/.test(pwd));
+  toggleRule("ruleUpper", /[A-Z]/.test(pwd));
+  toggleRule("ruleNumber", /[0-9]/.test(pwd));
+  toggleRule("ruleSpecial", /[@$!%*?&]/.test(pwd));
+  toggleRule("ruleLength", pwd.length >= 8);
+
+  checkMatch();
+}
+
+function checkMatch() {
+  let pwd = document.getElementById("password").value;
+  let confirmPwd = document.getElementById("confirm").value;
+
+  toggleRule("ruleMatch", pwd !== "" && pwd === confirmPwd);
+}
+
+function toggleRule(id, condition) {
+  let rule = document.getElementById(id);
+  rule.className = condition ? "rule valid" : "rule";
+}
+
+function validateForm() {
+  let validRules = document.querySelectorAll(".valid").length;
+
+  if (validRules < 6) {
+    alert("❌ Please complete all password requirements");
+    return false;
+  }
+
+  alert("✅ Form submitted successfully!");
+  return true;
+}
+
+// Caps Lock Warning
+function checkCaps(e) {
+  let caps = document.getElementById("caps");
+
+  if (e.getModifierState("CapsLock")) {
+    caps.innerHTML = "⚠️ Caps Lock is ON";
+  } else {
+    caps.innerHTML = "";
+  }
+}
+</script>
+
+</body>
+</html>

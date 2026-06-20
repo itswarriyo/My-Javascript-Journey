@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+
+   <script>
+let firstNo = prompt("Enter first number");
+let secoundNo = prompt("Enter second number");
+
+/* Empty / Cancel check */
+if (firstNo === "" || firstNo === null || secoundNo === "" || secoundNo === null) {
+    alert("Your input is empty");
+}
+
+/* NaN check */
+else if (isNaN(firstNo) )
+ {
+
+    alert("Invalid first number");
+}
+// else if (isNaN(secoundNo) || secoundNo === "" || secoundNo === null) 
+// else if (!secoundNo) 
+// is condition mey ik problem ati ha key agar hum zero value dete ha to wo true hoti ha kiyo kiyo key zero 
+// ik string key andar hota ha or string key andar koi bi value ho ghi wo true ha asey zero without string false ha
+else if (isNaN(secoundNo) )
+ {
+    alert("Invalid second number");
+}
+
+/* Calculation */
+else {
+    firstNo = Number(firstNo);
+    secoundNo = Number(secoundNo);
+
+    const result = firstNo + secoundNo;
+    alert("Result: " + result);
+}
+</script>
+
+</body>
+</html>

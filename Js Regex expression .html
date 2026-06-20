@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    h1 {
+    background-color: black;
+    border-radius: 20px;
+    color: aliceblue;
+    font-size: xx-large;
+    padding: 10px;
+    text-align: center;
+}
+body 
+{
+    font-size: x-large;
+    font-weight: bold;
+}
+
+</style>
+</head>
+<body>
+    <h1>Js Regularl expression </h1>
+<script>
+    // Regex bi senstive lang ha is mey upper or lower case ka khiyal rhakna hota ha like hello or Hello dono difference ha in dono mey 
+const myStr = "Abdullah Helo";
+
+// const muRegex = /Helo/;
+// const muRegex = /Helo$/; //the menning off dollar end with her given world 
+// const muRegex = /^Helo/; //the menning off caret start with her given world 
+const muRegex = /^Helo$/; //the menning off caret or dollar start or end with  given world 
+
+const result = muRegex.test(myStr);
+
+document.write("Your ans is = " + result + "<br><br>")
+
+const fool = "foooool";
+
+// 0 or more times
+// const regex = /fo*l/;
+// 1  or more times
+const regex = /fo+l/;
+
+const results = regex.test(fool);
+
+document.write("Your ans is = " + results + "<br><br>");
+
+const fools = "colour";
+// u ho bi skata ha nhi bi ho sakta ha  dodno case mey true
+// const ksl = /colou?r/;
+// o key bat kuch bi ana chiyea 
+// const ksl = /colo.r/;
+// const ksl =/colo{4}r/;   //is ka matalb ha key ye true tab ho gha jab 4 o ho ghe ye or ye true tab dey gha jab hum o key agey u remove karey ghe  
+// const ksl =/colo{4,8}r/;   //is ka matalb ha key 4 sey ley kar 8 tak asakta ha  
+// const ksl =/colo{4,8}r/;   //is ka matalb ha key 4 comersilery ha  or os sey zaida kitney marzi asaktey ha  
+// const ksl = /colo.+r/;   //agar hum zero key bad kuch bi na dey to  not okay humu at least one charracter to dena ho gha 
+const ksl = /colo.*r/; // agar hum zero key bad kuch bi na dey to okay ha 
+
+const resultss = ksl.test(fools);
+
+document.write("Your ans is = " + resultss + "<br><br>");
+
+
+const phoneNo = "+92309-4194640" ;
+
+const regnex =   /^(\+92|0)\d{3}-?\d{7}$/;
+
+const osult = regnex.test(phoneNo)
+
+document.write("Your phone NO = " + osult + "<br><br>");
+
+// Your Email
+
+const email = "abdullahkhon@gmail.com";
+
+const reex = /^\w+@\w+\.\w+$/;
+
+const osults = reex.test(email);
+
+document.write("Your email address = " + osults + "<br><br>");
+
+
+
+
+</script>
+</body>
+</html>

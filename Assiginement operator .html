@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Assignment & DOM Example</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 450px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .text {
+            color: blue;
+            margin: 5px 0;
+        }
+        button {
+            padding: 8px 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Assignment Operator Example</h2>
+    <button onclick="assignmentDemo()">Run Assignment</button>
+    <p id="assignResult"></p>
+</div>
+
+<div class="box">
+    <h2>getElementById & getElementsByClassName</h2>
+
+    <p id="myId">This is ID text</p>
+
+    <p class="text">Class Text 1</p>
+    <p class="text">Class Text 2</p>
+    <p class="text">Class Text 3</p>
+
+    <button onclick="changeText()">Change Text</button>
+</div>
+
+<script>
+/* ASSIGNMENT OPERATORS */
+function assignmentDemo() {
+
+    let x = 10;     // =
+    x += 5;         // x = x + 5
+    x -= 2;         // x = x - 2
+    x *= 2;         // x = x * 2
+    x /= 2;         // x = x / 2
+
+    document.getElementById("assignResult").innerHTML =
+        "Final Value of x = " + x;
+}
+
+/* DOM: ID & CLASS */
+function changeText() {
+
+    // getElementById
+    document.getElementById("myId").innerHTML = "ID changed using JS";
+
+    // getElementsByClassName
+    let items = document.getElementsByClassName("text");
+
+    for (let i = 0; i < items.length; i++) {
+        items[i].style.color = "red";
+        items[i].innerHTML = "Class text changed " + (i + 1);
+    }
+}
+
+</script>
+
+</body>
+</html>

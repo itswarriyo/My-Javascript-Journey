@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logical & Ternary Operator Example</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 400px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+        p {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Logical & Ternary Operator Demo</h2>
+
+    <button onclick="checkEligibility()">Check Eligibility</button>
+    <p id="result"></p>
+</div>
+
+<script>
+function checkEligibility() {
+
+    let age = 10;
+    let hasCNIC = true;
+    let isStudent = false;
+
+    // LOGICAL OPERATORS
+    let logicalResult = (age >= 18 && hasCNIC) || isStudent;
+
+    // TERNARY OPERATOR
+    let message = logicalResult  ? "✅ You are Eligible"  : "❌ You are Not Eligible";
+// like z = x > y ? "Yes" : "No" ;
+    document.getElementById("result").innerHTML = message;
+}
+
+//   and logic mey ik bi false ho to ans false jab tak dono case true nhi ho ghe ans true nhi ho gha 
+// but or operator mey ik bi true ho gha ans true
+</script>
+
+</body>
+</html>

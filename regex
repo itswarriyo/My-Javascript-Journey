@@ -1,0 +1,32 @@
+Zabardast 👍
+Neeche **simple aur clear definitions** de raha hoon — **exam / test ready** ✔
+
+---
+
+## 1️⃣ `regex.test()` — Definition
+
+**`test()` method** check karta hai ke **string regex pattern se match karti hai ya nahi**.
+Agar match ho jaye to **`true`** return karta hai, warna **`false`**.
+
+---
+
+## 2️⃣ `regex.exec()` — Definition
+
+**`exec()` method** string mey **regex ka match dhoondta hai** aur **match ki detail** return karta hai, jaise matched value, index aur groups.
+Agar match na mile to **`null`** return karta hai.
+
+---
+
+## 3️⃣ `regex.toString()` — Definition
+
+**`toString()` method** **regular expression ko string (text) form mey convert** karta hai, taake usay **display ya debugging** ke liye use kiya ja sake.
+
+---
+
+### 🧠 One-Line Yaad Rakhne Ka Trick
+
+* **test** → ✔ check
+* **exec** → ✔ detail
+* **toString** → ✔ show
+
+Agar chaho to mai **short MCQs** ya **1-line exam answers** bhi bana deta hoon 😊

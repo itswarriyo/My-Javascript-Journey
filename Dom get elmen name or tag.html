@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>getElementsByName & getElementsByTagName</title>
+</head>
+<body>
+
+    <!-- Inputs with SAME name -->
+    <input type="text" name="user" value="Ali">
+    <input type="text" name="user" value="Ahmed">
+    <input type="text" name="user" value="Sara">
+
+    <br><br>
+
+    <!-- Paragraphs -->
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+    <p>Paragraph 3</p>
+
+    <button onclick="check()">Click Me</button>
+
+    <script>
+        function check() {
+
+            // 👉 getElementsByName
+            let users = document.getElementsByName("user");
+            document.write("<b>getElementsByName:</b><br>");
+            for (let i = 0; i < users.length; i++) {
+                document.write(users[i].value + "<br>");
+            }
+
+            document.write("<hr>");
+
+            // 👉 getElementsByTagName
+            // let paras = document.getElementsByTagName("p")[0];
+            let paras = document.getElementsByTagName("p");
+            document.write("<b>getElementsByTagName:</b><br>");
+            for (let i = 0; i < paras.length; i++) {
+                document.write(paras[i].innerHTML + "<br>");
+            }
+        }
+    </script>
+
+</body>
+</html>

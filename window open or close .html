@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    button 
+    {
+        padding: 10px 20px;
+        border-radius: 20px;
+        background-color: black;
+        color: rgb(223, 230, 223);
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+        font-weight: 900;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+<center>
+    <button onclick="openwin()"> CLICK ME </button>
+    <button onclick="winclose()"> CLOSE WIN </button>
+
+</center>    
+<SCript>
+    var win;
+    function openwin() 
+    {
+    win  =  window.open("https://chatgpt.com/c/6986b268-0960-83a5-b8b3-4689eb786cb1" , "widht=500px" ,"height=500px")
+    }
+
+    function winclose() 
+    {
+    win.close();
+}
+</SCript>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Try Catch Example</title>
+</head>
+<body>
+
+<h3>Enter a number</h3>
+<input type="text" id="num">
+ <button onclick="checkNumber()">Check</button>
+
+<p id="result"></p>
+
+<script>
+function checkNumber() {
+    try {
+        var value = document.getElementById("num").value;
+
+        if (value === "") {
+            throw "Input khali hai";
+        }
+
+        if (isNaN(value)) {
+            throw "Sirf number enter karo";
+        }
+
+        document.getElementById("result").innerHTML =
+            "Valid number: " + value;
+    }
+    catch (error) {
+        document.getElementById("result").innerHTML =
+            "Error: " + error;
+    }
+}
+
+try {
+    document.write(x); // x define nahi hai → error
+}
+catch (e) {
+    document.write("Catch chala, error aya" +e);
+}
+
+ </script>
+
+</body>
+</html>

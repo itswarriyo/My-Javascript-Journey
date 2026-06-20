@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    h1
+     {
+        background-color: black;
+        color: aliceblue;
+        border-radius: 20px;
+        padding: 15px;
+        text-align: center;
+}
+body 
+{
+    font-size: x-large;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+    <h1>Js Array</h1>
+    <script>
+    
+    const fruits = ["Mango","apple","orange" , [[[[]]]]]
+    //nested array bi ho skati ha hum array key andar kuch bi de skatey ha 
+    
+    
+    fruits[0] = "kela";
+        fruits[7] = "kela";    
+        fruits[10] = "123";
+        fruits.push("Pink")  // ye end mey element add karta ha
+        fruits.pop()   // ye end sey element remove karta ha 
+        fruits.unshift("Pink") // ye start mey element add karta ha
+        fruits.shift()   // ye start sey element remove karta ha
+
+
+        
+
+        // hm koi variable asigin nhi kar saktey but koi element variable
+      //key throug get kar key element change kar saktey ha 
+        
+      document.write('Your ans is = ' + fruits + "<br><br>")
+        
+      document.write('Your ans is = ' + fruits[0] + "<br><br>")  //0 zero index wala elemnt ley kar aye gha 
+      
+      document.write('Your ans is = ' + fruits.length + "<br><br>")  //Tell the lenth off the fruits 
+
+      document.write('Your ans is = ' + fruits[fruits.length -1] + "<br><br>")  //ye last wala element le kar ata ha  
+   
+      document.write('Your ans is = ' + fruits.at(-1) + "<br><br>")  //ye last wala element le kar ata ha  
+
+      document.write('Your ans is = ' + typeof fruits + "<br><br>")  
+
+      document.write('Your ans is = ' + Array.isArray(fruits) + "<br><br>")  // array ki type check karney ka tarika 
+
+     document.write('Your ans is = ' + (fruits instanceof Array) + "<br><br>")
+
+
+
+     //  ❌ Galat (array ko associative banana)
+
+   let student = [];
+    student["name"] = "Ashan"; 
+    student["age"] = 18;
+    document.write(student);
+    // ye hum am  tor par way use nhi karte agar koi karey to pucho kio kar rey ha
+
+    // 👉 Ye array nahi, balkay object jaisa behave karega
+       
+    const first1 = ["Apple"]
+    const first2 = ["abs"];
+    document.write(" After concat don 't change  orignal array  = " + first2.concat(first1) + "<br> <br>" )
+    document.write(" After concat don 't change  orignal array  = " + [first1,...first1 ,...first2] + "<br> <br>" ) // agar hum ... na lagaey to ye element ki bajey pori array ley kar ata ha  ye console .log pey sai pata cahley gha ya run js pey
+    first2.push("apple")
+    document.write('Your   ans is = ' + first1 + "<br><br>")
+    document.write( 'Your   ans is = ' + first2 + "<br><br>") 
+    
+//  ans is liyea fals kiyo key in har ik array ki  memory location different hoti ha 
+     document.write('Your   ans is = ' + (first1 === first2) + "<br><br>")
+
+
+    const first3 = ["Apple"]
+    // const first4 = first3;
+    const first4 = [...first3];
+    first4.push("applee")
+    document.write('Your   ans is = ' + first3 + "<br><br>")
+    document.write( 'Your   ans is = ' + first4 + "<br><br>") 
+//   ab is liyea in dono mey elemenet add howa ha kiyo key in dono key mememory lacation same ha 
+    
+   const abc = [[1, 2], [3, 4]];
+
+document.write("Your Ans is = " + abc[0][1]  + "<br><br>");
+document.write("Your Ans is = " + abc  + "<br><br>");
+document.write("Your Ans is = " + abc[1][0]  + "<br><br>" );
+document.write("Your Ans is = " + abc.flat()  + "<br><br>" );  //ye ik hi array mey kardeta ha ye original array ko change nhi karta 
+
+   </script>
+</body>
+</html>

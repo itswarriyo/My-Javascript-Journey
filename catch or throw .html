@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="age" placeholder="Age">
+<button onclick="check()">Check</button>
+<p id="msg"></p>
+
+<script>
+function check() {
+  try {
+    let a = document.getElementById("age").value;
+
+    if(a === "") throw "Empty ❌";
+    if(isNaN(a)) throw "Number only 🔢";
+    if(a < 18) throw "Under age 🚫";
+
+    msg.innerHTML = "Allowed ✅";
+  }
+  catch(e) {
+    msg.innerHTML = e;
+  }
+}
+</script>
+
+</body>
+</html>
